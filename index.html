@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vertical Time · How Mandarin and Western minds map time on different axes</title>
+<meta name="description" content="An interactive, source-rated explainer of how Mandarin speakers can think about time vertically (上/下) while English/Western speakers think horizontally — and what the evidence actually says." />
+<style>
+  :root{
+    --bg:#0b0e14;
+    --bg-soft:#121723;
+    --panel:#161c2b;
+    --panel-2:#1d2536;
+    --ink:#eef2f8;
+    --ink-soft:#aab4c6;
+    --ink-dim:#788196;
+    --line:#2a3346;
+    --accent:#5cc8ff;     /* western / horizontal */
+    --accent-2:#ff9e64;   /* mandarin / vertical */
+    --good:#54d6a0;
+    --mid:#ffd166;
+    --weak:#ff7b7b;
+    --theory:#b794f6;
+    --radius:16px;
+    --maxw:1040px;
+    font-synthesis:none;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, #15233a 0%, transparent 55%),
+      radial-gradient(1000px 600px at 100% 0%, #2a1c2b 0%, transparent 50%),
+      var(--bg);
+    color:var(--ink);
+    font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,"Noto Sans SC",sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  h1,h2,h3{line-height:1.15;font-weight:750;letter-spacing:-0.02em}
+  h2{font-size:clamp(1.5rem,3.4vw,2.2rem);margin:0 0 .2em}
+  h3{font-size:1.18rem;margin:0 0 .4em}
+  p{color:var(--ink-soft)}
+  a{color:var(--accent)}
+  .zh{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+
+  /* ---------- Nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(11,14,20,.72);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;gap:18px;height:58px}
+  .brand{font-weight:800;letter-spacing:-.02em;font-size:1.02rem;white-space:nowrap}
+  .brand .dot{color:var(--accent-2)}
+  .nav-links{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+  .nav-links a{
+    color:var(--ink-soft);text-decoration:none;font-size:.83rem;
+    padding:6px 10px;border-radius:8px;white-space:nowrap;
+  }
+  .nav-links a:hover{background:var(--panel-2);color:var(--ink)}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:64px 0 30px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.74rem;text-transform:uppercase;letter-spacing:.18em;
+    color:var(--ink-dim);border:1px solid var(--line);
+    padding:5px 12px;border-radius:999px;margin-bottom:18px
+  }
+  .hero h1{font-size:clamp(2.1rem,6vw,3.7rem);margin:.1em 0 .3em}
+  .hero h1 .v{color:var(--accent-2)}
+  .hero h1 .h{color:var(--accent)}
+  .lede{font-size:clamp(1.02rem,2.2vw,1.22rem);max-width:42ch}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .btn{
+    cursor:pointer;border:none;font:inherit;font-weight:650;
+    padding:11px 18px;border-radius:11px;text-decoration:none;display:inline-block
+  }
+  .btn-primary{background:var(--accent);color:#04263a}
+  .btn-ghost{background:var(--panel-2);color:var(--ink);border:1px solid var(--line)}
+
+  /* ---------- Sections ---------- */
+  section{padding:54px 0;border-top:1px solid var(--line)}
+  .sec-tag{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-2);font-weight:700;margin-bottom:8px}
+  .sec-intro{max-width:62ch;margin-bottom:30px}
+
+  /* ---------- The interactive axis explorer ---------- */
+  .explorer{
+    background:linear-gradient(180deg,var(--panel),var(--bg-soft));
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;display:grid;grid-template-columns:1fr;gap:20px
+  }
+  @media(min-width:820px){.explorer{grid-template-columns:300px 1fr}}
+  .controls h3{margin-bottom:14px}
+  .seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:18px;width:100%}
+  .seg button{
+    flex:1;cursor:pointer;border:none;background:none;color:var(--ink-soft);
+    font:inherit;font-weight:650;padding:9px 8px;border-radius:9px;transition:.18s
+  }
+  .seg button.active[data-mode="west"]{background:var(--accent);color:#04263a}
+  .seg button.active[data-mode="mand"]{background:var(--accent-2);color:#3a1c04}
+  .period-btns{display:flex;flex-direction:column;gap:8px}
+  .period-btns button{
+    cursor:pointer;text-align:left;font:inherit;color:var(--ink);
+    background:var(--panel-2);border:1px solid var(--line);
+    padding:11px 13px;border-radius:11px;transition:.16s
+  }
+  .period-btns button:hover{border-color:var(--accent)}
+  .period-btns button.active{border-color:var(--accent-2);background:#23202c}
+  .period-btns button .lab{font-weight:650;font-size:.95rem}
+  .period-btns button .sub{display:block;font-size:.78rem;color:var(--ink-dim)}
+
+  .stage{position:relative;min-height:360px;border-radius:13px;background:radial-gradient(600px 300px at 50% 0%,#11192a,transparent);display:flex;align-items:center;justify-content:center}
+  svg.axis{width:100%;height:380px;overflow:visible}
+  .axis text{font-family:inherit}
+  .gloss{
+    margin-top:6px;background:var(--bg);border:1px solid var(--line);
+    border-radius:12px;padding:14px 16px;min-height:96px
+  }
+  .gloss .big{font-size:1.5rem;font-weight:750}
+  .gloss .big .zh{font-size:1.9rem}
+  .gloss .pin{color:var(--accent-2);font-weight:600}
+  .gloss .lit{color:var(--ink-soft);font-size:.92rem;margin-top:4px}
+  .gloss .lit b{color:var(--ink)}
+
+  /* ---------- Vocabulary cards ---------- */
+  .vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:14px}
+  .vcard{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:18px;cursor:pointer;transition:.18s;position:relative;overflow:hidden
+  }
+  .vcard:hover{transform:translateY(-3px);border-color:var(--accent-2)}
+  .vcard .axisbadge{position:absolute;top:12px;right:12px;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;font-weight:700}
+  .vcard.vert .axisbadge{background:rgba(255,158,100,.16);color:var(--accent-2)}
+  .vcard.horz .axisbadge{background:rgba(92,200,255,.16);color:var(--accent)}
+  .vcard .char{font-size:2.1rem;font-weight:700;margin-bottom:2px}
+  .vcard .pin{color:var(--accent-2);font-weight:600;font-size:.9rem}
+  .vcard .mean{color:var(--ink);font-weight:600;margin-top:8px}
+  .vcard .lit{color:var(--ink-dim);font-size:.86rem;margin-top:2px}
+  .vcard .lit b{color:var(--ink-soft)}
+
+  /* ---------- Validity / study cards ---------- */
+  .study{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    margin-bottom:14px;overflow:hidden
+  }
+  .study summary{
+    cursor:pointer;list-style:none;padding:18px 20px;display:flex;gap:14px;align-items:flex-start
+  }
+  .study summary::-webkit-details-marker{display:none}
+  .study summary:hover{background:var(--panel-2)}
+  .study .stitle{font-weight:700;font-size:1.02rem}
+  .study .scite{color:var(--ink-dim);font-size:.84rem;margin-top:2px}
+  .study .sbody{padding:0 20px 20px;color:var(--ink-soft)}
+  .study .sbody p{margin:.5em 0}
+  .chev{margin-left:auto;color:var(--ink-dim);transition:.2s;font-size:1.1rem}
+  details[open] .chev{transform:rotate(90deg)}
+
+  .vmeter{display:flex;align-items:center;gap:10px;margin:4px 0 2px;flex-wrap:wrap}
+  .dots{display:inline-flex;gap:4px}
+  .dots i{width:11px;height:11px;border-radius:50%;background:#2c3650;display:inline-block}
+  .vbadge{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+  .v-strong{background:rgba(84,214,160,.15);color:var(--good)} .v-strong i.on{background:var(--good)}
+  .v-mixed{background:rgba(255,209,102,.15);color:var(--mid)} .v-mixed i.on{background:var(--mid)}
+  .v-weak{background:rgba(255,123,123,.15);color:var(--weak)} .v-weak i.on{background:var(--weak)}
+  .v-theory{background:rgba(183,148,246,.15);color:var(--theory)} .v-theory i.on{background:var(--theory)}
+
+  /* ---------- generic cards ---------- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card h3{color:var(--ink)}
+  .card .icon{font-size:1.6rem;margin-bottom:8px}
+
+  .confidence{display:inline-flex;gap:7px;align-items:center;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;margin:2px 0}
+  .c-est{background:rgba(84,214,160,.13);color:var(--good)}
+  .c-hyp{background:rgba(255,209,102,.13);color:var(--mid)}
+  .c-open{background:rgba(255,123,123,.13);color:var(--weak)}
+
+  blockquote{margin:14px 0;padding:12px 18px;border-left:3px solid var(--accent-2);background:var(--panel);border-radius:0 10px 10px 0;color:var(--ink-soft)}
+
+  /* ---------- references ---------- */
+  .ref{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .ref:last-child{border-bottom:none}
+  .ref .num{color:var(--ink-dim);font-variant-numeric:tabular-nums;font-weight:700;min-width:26px}
+  .ref .meta{flex:1}
+  .ref .cite{color:var(--ink);font-size:.94rem}
+  .ref .cite a{word-break:break-word}
+  .ref .note{color:var(--ink-dim);font-size:.84rem;margin-top:5px}
+  .ref .badges{margin-top:7px}
+
+  footer{padding:46px 0 70px;border-top:1px solid var(--line);color:var(--ink-dim);font-size:.86rem}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin:18px 0 6px}
+  .legend span{display:inline-flex;align-items:center;gap:7px;font-size:.82rem;color:var(--ink-soft)}
+  .legend b{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .pulse{animation:pulse 1.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+  .fade-line{transition:all .55s cubic-bezier(.6,.05,.3,1)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand">Vertical&nbsp;Time<span class="dot">.</span></div>
+    <nav class="nav-links">
+      <a href="#explore">Explore the axes</a>
+      <a href="#vocab">Vocabulary</a>
+      <a href="#evidence">The evidence</a>
+      <a href="#thought">Language &amp; thought</a>
+      <a href="#roots">Roots</a>
+      <a href="#ireland">Ireland</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Interactive explainer · every claim source-rated</span>
+    <h1>The West lays time out <span class="h">left&nbsp;→&nbsp;right</span>.<br>Mandarin can stack it <span class="v">top&nbsp;↕&nbsp;bottom</span>.</h1>
+    <p class="lede">English speakers — in Ireland and across the West — mostly picture time as a horizontal line. Many Mandarin speakers <em>also</em> have a vertical line, where last month is the month “up” (上) and next month is the month “down” (下). Explore how it works, where it comes from, and exactly how strong the science is.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#explore">Try the axis explorer</a>
+      <a class="btn btn-ghost" href="#evidence">See the evidence &amp; ratings</a>
+    </div>
+  </div>
+</div>
+
+<!-- EXPLORER -->
+<section id="explore">
+  <div class="wrap">
+    <div class="sec-tag">Interactive · the two axes</div>
+    <h2>Watch time rotate</h2>
+    <p class="sec-intro">Switch between the Western horizontal model and the Mandarin vertical model, then pick a moment. The same three months — last, this, next — but laid out along a different dimension, using the words a native speaker actually uses.</p>
+
+    <div class="explorer">
+      <div class="controls">
+        <h3>1 · Choose a mental model</h3>
+        <div class="seg" id="modeSeg">
+          <button data-mode="west" class="active">Western · horizontal</button>
+          <button data-mode="mand">Mandarin · vertical</button>
+        </div>
+        <h3>2 · Choose a moment</h3>
+        <div class="period-btns" id="periodBtns">
+          <button data-period="last"><span class="lab">Last month</span><span class="sub">earlier in time</span></button>
+          <button data-period="this" class="active"><span class="lab">This month</span><span class="sub">now</span></button>
+          <button data-period="next"><span class="lab">Next month</span><span class="sub">later in time</span></button>
+        </div>
+        <div class="gloss" id="gloss"></div>
+      </div>
+      <div class="stage">
+        <svg class="axis" id="axisSvg" viewBox="0 0 500 380" aria-label="Diagram of a time axis"></svg>
+      </div>
+    </div>
+    <p style="font-size:.82rem;color:var(--ink-dim);margin-top:14px">Note: Mandarin is not <em>only</em> vertical. It uses horizontal/front–back terms too (前/后, see below). What makes it distinctive is that the <strong>vertical</strong> 上/下 system is fully productive and everyday — a mapping English simply does not have. <a href="#evidence">How sure are we? →</a></p>
+  </div>
+</section>
+
+<!-- VOCAB -->
+<section id="vocab">
+  <div class="wrap">
+    <div class="sec-tag">Interactive · real words</div>
+    <h2>The vocabulary, literally translated</h2>
+    <p class="sec-intro">These are ordinary, high-frequency words — not poetry. Tap a card to flip between meaning and a word-for-word gloss. Orange = vertical (上/下), blue = horizontal (前/后).</p>
+    <div class="vocab-grid" id="vocabGrid"></div>
+    <blockquote>Even the words for parts of a single day are vertical: morning is <span class="zh">上午</span> (<i>shàngwǔ</i>, “upper-noon”) and afternoon is <span class="zh">下午</span> (<i>xiàwǔ</i>, “lower-noon”). The sun’s day is read top-to-bottom.</blockquote>
+  </div>
+</section>
+
+<!-- EVIDENCE -->
+<section id="evidence">
+  <div class="wrap">
+    <div class="sec-tag">The evidence · rated for validity</div>
+    <h2>How strong is the science, really?</h2>
+    <p class="sec-intro">This is the honest core of the page. The famous original finding <em>failed to replicate several times</em>. The claim survives because <em>later, better-designed</em> studies — using non-verbal tasks — found the vertical effect again. Each study below is expandable and carries a validity rating.</p>
+
+    <div class="legend">
+      <span><b style="background:var(--good)"></b> Strong — replicated / robust method</span>
+      <span><b style="background:var(--mid)"></b> Mixed — real but contested</span>
+      <span><b style="background:var(--weak)"></b> Weak — failed replication / single result</span>
+      <span><b style="background:var(--theory)"></b> Theory — framework, not a single test</span>
+    </div>
+
+    <div id="studyList" style="margin-top:22px"></div>
+  </div>
+</section>
+
+<!-- THOUGHT -->
+<section id="thought">
+  <div class="wrap">
+    <div class="sec-tag">The big idea</div>
+    <h2>Does language create thought?</h2>
+    <p class="sec-intro">This whole topic is a test case for <strong>linguistic relativity</strong> — the idea that the language you speak shapes how you think. The honest, mainstream position has two halves:</p>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">🚫</div>
+        <h3>Strong version — rejected</h3>
+        <p><span class="confidence c-open">Discredited</span></p>
+        <p>The “strong” Sapir–Whorf claim — that language <em>determines</em> thought and you literally <em>cannot</em> think what your language can’t say — is not supported. Mandarin speakers reason perfectly well about horizontal time; English speakers can learn vertical time in minutes.</p>
+      </div>
+      <div class="card">
+        <div class="icon">✅</div>
+        <h3>Weak version — supported</h3>
+        <p><span class="confidence c-est">Well-supported</span></p>
+        <p>The “weak” version — that language <em>nudges and biases habitual</em> thought — has solid evidence. Boroditsky, Fuhrman &amp; McCormick (2011) found the vertical bias even in <em>non-linguistic</em> tasks, and even <em>after</em> people had just been primed in English.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🧱</div>
+        <h3>Why space, though?</h3>
+        <p><span class="confidence c-hyp">Conceptual-metaphor theory</span></p>
+        <p>Lakoff &amp; Johnson (1980) argue we understand abstract <em>time</em> through concrete <em>space</em> (“the week <em>ahead</em>,” “fall <em>behind</em>”). Casasanto &amp; Boroditsky (2008) showed space distorts our time judgments more than the reverse — consistent with time being built <em>on top of</em> space.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📖</div>
+        <h3>Reading direction matters too</h3>
+        <p><span class="confidence c-est">Well-supported</span></p>
+        <p>It isn’t only words. Fuhrman &amp; Boroditsky (2010) showed English speakers (read left→right) lay events out left-to-right, while Hebrew speakers (read right→left) reverse it — on a task with <em>no words at all</em>. Culture writes on the mind through the eye as well as the tongue.</p>
+      </div>
+    </div>
+    <p style="margin-top:20px">So the defensible summary is: <strong>language and the broader culture of writing co-shape a “mental timeline,”</strong> and that timeline’s <em>orientation</em> (horizontal vs vertical, left vs right) tracks the habits of your language and script. Language influences thought; it does not imprison it.</p>
+  </div>
+</section>
+
+<!-- ROOTS -->
+<section id="roots">
+  <div class="wrap">
+    <div class="sec-tag">History &amp; roots</div>
+    <h2>Where does a vertical timeline come from?</h2>
+    <p class="sec-intro">Here we have to separate what is <em>established</em> from what is a <em>leading hypothesis</em>. I’ve labelled each claim.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">📜</div>
+        <h3>Classical Chinese was written top-to-bottom</h3>
+        <p><span class="confidence c-est">Established fact</span></p>
+        <p>For most of its history Chinese was written in vertical columns, read top-to-bottom, with columns running right-to-left. The character 上 (“up”) literally depicts something <em>above</em> a line; 下 (“down”) below it.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔗</div>
+        <h3>Writing direction may seed the time axis</h3>
+        <p><span class="confidence c-hyp">Leading hypothesis</span></p>
+        <p>Because reading direction demonstrably shapes the <em>horizontal</em> timeline (Fuhrman &amp; Boroditsky 2010), it is plausible that centuries of top-to-bottom writing reinforced a <em>vertical</em> one. Plausible and consistent — but a direct causal test for vertical writing → vertical time is not as clean.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🧍</div>
+        <h3>The body grounds all of it</h3>
+        <p><span class="confidence c-hyp">Conceptual-metaphor theory</span></p>
+        <p>Under Lakoff &amp; Johnson, spatial metaphors grow from bodily experience: piling things up, the sun rising and falling. Different cultures recruit different fragments of that shared bodily logic — which is why mappings differ but are never arbitrary.</p>
+      </div>
+      <div class="card">
+        <div class="icon">↔️</div>
+        <h3>Mandarin keeps a horizontal axis too</h3>
+        <p><span class="confidence c-est">Established fact</span></p>
+        <p>前 (“front”) and 后 (“back”) also mark time — but with a twist: 前天 (“front-day”) means the day <em>before</em> yesterday, so “front” leans toward the <em>past</em>. Reference frames for time are genuinely complex, even within one language.</p>
+      </div>
+    </div>
+    <blockquote>Bottom line on origins: that Mandarin <em>has</em> a vertical system is certain. That centuries of vertical writing <em>helped cause</em> it is a reasonable, evidence-consistent hypothesis — not a proven mechanism. I won’t state it more strongly than that.</blockquote>
+  </div>
+</section>
+
+<!-- IRELAND -->
+<section id="ireland">
+  <div class="wrap">
+    <div class="sec-tag">The Western / Irish case</div>
+    <h2>So where does Ireland sit?</h2>
+    <p class="sec-intro">Honesty first: I’m not aware of robust, peer-reviewed studies on time-axis cognition specific to Ireland or to the Irish language. I won’t invent any. What we <em>can</em> say rests on what’s established about English-speaking, left-to-right-reading cultures.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">➡️</div>
+        <h3>Inherits the horizontal model</h3>
+        <p><span class="confidence c-est">Well-supported</span></p>
+        <p>English structures time horizontally — the future is <em>ahead</em>, the past <em>behind</em>; we <em>move meetings forward</em> and <em>push deadlines back</em>. Ireland, as an English-speaking culture, shares this fully.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📅</div>
+        <h3>Left = past, right = future</h3>
+        <p><span class="confidence c-est">Well-supported</span></p>
+        <p>Because Irish English is read left-to-right, the mental timeline runs the same way — older on the left, later on the right. It’s why our calendars, timelines and progress bars fill rightward without anyone deciding they should.</p>
+      </div>
+      <div class="card">
+        <div class="icon">❓</div>
+        <h3>Does Gaeilge change anything?</h3>
+        <p><span class="confidence c-open">Open question</span></p>
+        <p>Irish uses spatial words for time too (e.g. <em>roimh</em>, “before”), but I’ve found no strong empirical work testing whether Irish-language habits shift the mental timeline. Treat any confident claim here with suspicion — including mine. This is a genuine gap.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-tag">Sources · with a validity verdict on each</div>
+    <h2>The literature, and how far to trust it</h2>
+    <p class="sec-intro">Full reference list. Each carries the same rating scheme used above, plus a one-line verdict. Where I link a PDF it’s an author-hosted or institutional copy; journal links may be paywalled.</p>
+    <div id="refList"></div>
+
+    <div style="margin-top:30px;padding:18px;border:1px dashed var(--line);border-radius:14px;background:var(--panel)">
+      <h3 style="color:var(--ink)">My confidence ledger</h3>
+      <p style="margin:.4em 0"><span class="confidence c-est">Confident</span> &nbsp;Mandarin has a productive vertical (上/下) time system English lacks; English/Irish is primarily horizontal; reading direction shapes the left–right timeline; the “weak” version of linguistic relativity has support.</p>
+      <p style="margin:.4em 0"><span class="confidence c-hyp">Qualified</span> &nbsp;That vertical thinking shows up in non-linguistic tasks (real, but the <em>original</em> 2001 study failed to replicate; the case rests on the 2010–2011 work). That vertical writing helped <em>cause</em> vertical time (plausible, not proven).</p>
+      <p style="margin:.4em 0"><span class="confidence c-open">Not claiming</span> &nbsp;Any Ireland- or Irish-language-specific cognitive finding; the strong (deterministic) Whorfian claim; any single “true” cause.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Vertical Time</strong> — an interactive explainer. Built to be honest about uncertainty: claims are tagged <em>established</em>, <em>hypothesis</em>, or <em>open</em>, and every source is rated. Chinese glosses are standard Mandarin (Putonghua), simplified characters, Hanyu Pinyin.</p>
+    <p>This page makes no claim to original research; it summarises published peer-reviewed work and flags where that work is contested. If a source is paywalled, search its title for an open author copy.</p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+const PERIODS = {
+  last: {
+    west:  { word:"last month", pin:"", lit:"“last” = the one <b>behind</b> us on the line", pos:-1 },
+    mand:  { word:"上个月", pin:"shàng gè yuè", lit:"literally “<b>up</b> / above month” — earlier = higher", pos:-1, zh:true }
+  },
+  this: {
+    west:  { word:"this month", pin:"", lit:"the <b>here-and-now</b> point on the line", pos:0 },
+    mand:  { word:"这个月", pin:"zhè gè yuè", lit:"“<b>this</b> month” — the middle of the column", pos:0, zh:true }
+  },
+  next: {
+    west:  { word:"next month", pin:"", lit:"“next” = the one <b>ahead</b> of us on the line", pos:1 },
+    mand:  { word:"下个月", pin:"xià gè yuè", lit:"literally “<b>down</b> / below month” — later = lower", pos:1, zh:true }
+  }
+};
+
+const VOCAB = [
+  {axis:"vert", char:"上个月", pin:"shàng gè yuè", mean:"last month", lit:"“<b>up</b> month”"},
+  {axis:"vert", char:"下个月", pin:"xià gè yuè", mean:"next month", lit:"“<b>down</b> month”"},
+  {axis:"vert", char:"上午", pin:"shàngwǔ", mean:"morning", lit:"“<b>upper</b>-noon” (before noon)"},
+  {axis:"vert", char:"下午", pin:"xiàwǔ", mean:"afternoon", lit:"“<b>lower</b>-noon” (after noon)"},
+  {axis:"vert", char:"上周", pin:"shàng zhōu", mean:"last week", lit:"“<b>up</b> week”"},
+  {axis:"vert", char:"下周", pin:"xià zhōu", mean:"next week", lit:"“<b>down</b> week”"},
+  {axis:"horz", char:"前天", pin:"qiántiān", mean:"day before yesterday", lit:"“<b>front</b>-day” (front = earlier)"},
+  {axis:"horz", char:"后天", pin:"hòutiān", mean:"day after tomorrow", lit:"“<b>back</b>-day” (back = later)"},
+  {axis:"horz", char:"以前", pin:"yǐqián", mean:"before / in the past", lit:"“<b>front</b>” of now"},
+  {axis:"horz", char:"以后", pin:"yǐhòu", mean:"after / in the future", lit:"“<b>back</b>” of now"}
+];
+
+/* validity: rating = number of filled dots (1-5), cls = colour class, label */
+const STUDIES = [
+  {
+    title:"Boroditsky (2001) — the original claim",
+    cite:"Boroditsky, L. (2001). Does Language Shape Thought?: Mandarin and English Speakers’ Conceptions of Time. Cognitive Psychology, 43(1), 1–22.",
+    rating:2, cls:"v-weak", label:"Weak (failed replications)",
+    body:`<p><b>What it claimed:</b> After being primed with vertical arrangements, Mandarin–English bilinguals answered “before/after” questions faster, suggesting a habitual vertical bias carried over from Mandarin.</p>
+          <p><b>Why the low rating:</b> This specific result <em>failed to replicate</em> repeatedly (see Chen 2007; January &amp; Kako 2007). It’s historically important as the spark, but should <strong>not</strong> be cited as standalone proof. The idea survived because <em>later</em> studies rescued it with better methods.</p>`
+  },
+  {
+    title:"Chen (2007) — the replication failure",
+    cite:"Chen, J.-Y. (2007). Do Chinese and English speakers think about time differently? Failure of replicating Boroditsky (2001). Cognition, 104(2), 427–436.",
+    rating:4, cls:"v-strong", label:"Strong (as a critique)",
+    body:`<p><b>What it found:</b> Four attempts could not reproduce Boroditsky (2001). A corpus check showed Mandarin actually uses <em>horizontal</em> spatial metaphors more often than vertical ones overall.</p>
+          <p><b>Important nuance:</b> Even Chen’s own corpus still found ~36% of time metaphors were vertical — a fraction English essentially never reaches. So the critique demolished the <em>original experiment</em>, not the underlying observation that Mandarin has a real vertical system.</p>`
+  },
+  {
+    title:"January & Kako (2007) — independent non-replication",
+    cite:"January, D., & Kako, E. (2007). Re-evaluating evidence for linguistic relativity: Reply to Boroditsky (2001). Cognition, 104(2), 417–426.",
+    rating:4, cls:"v-strong", label:"Strong (as a critique)",
+    body:`<p>A second, independent team also failed to reproduce the 2001 priming effect across multiple experiments. Together with Chen (2007), this is why the field treats the <em>original</em> result as unreliable — and why the stronger, later evidence matters so much.</p>`
+  },
+  {
+    title:"Fuhrman & Boroditsky (2010) — reading direction, no words",
+    cite:"Fuhrman, O., & Boroditsky, L. (2010). Cross-Cultural Differences in Mental Representations of Time: Evidence From an Implicit Nonlinguistic Task. Cognitive Science, 34(8), 1430–1451.",
+    rating:5, cls:"v-strong", label:"Strong",
+    body:`<p><b>What it found:</b> English speakers arranged event sequences left→right; Hebrew speakers right→left — on a non-verbal task. <b>Why it matters here:</b> it cleanly demonstrates that script/reading habits shape the <em>orientation</em> of the mental timeline, the mechanism behind the Western horizontal model.</p>`
+  },
+  {
+    title:"Boroditsky, Fuhrman & McCormick (2011) — the rescue",
+    cite:"Boroditsky, L., Fuhrman, O., & McCormick, K. (2011). Do English and Mandarin speakers think about time differently? Cognition, 118(1), 123–129.",
+    rating:4, cls:"v-strong", label:"Strong",
+    body:`<p><b>What it found:</b> Using cleaner, partly non-linguistic tasks, Mandarin speakers showed a vertical bias in thinking about time that English speakers did not — and it held even when testing was done in English. This is the strongest single pillar for the “Mandarin thinks vertically” claim and directly answers the 2007 critiques.</p>`
+  },
+  {
+    title:"Fuhrman et al. (2011) — time in 3D",
+    cite:"Fuhrman, O., McCormick, K., Chen, E., Jiang, H., Shu, D., Mao, S., & Boroditsky, L. (2011). How Linguistic and Cultural Forces Shape Conceptions of Time: English and Mandarin Time in 3D. Cognitive Science, 35(7), 1305–1328.",
+    rating:4, cls:"v-strong", label:"Strong",
+    body:`<p>Tested all three spatial axes — front/back (sagittal), left/right (transverse), and up/down (vertical). Mandarin speakers were reliably more likely than English speakers to lay time out <em>vertically</em>. Converging method, peer-reviewed, consistent with the 2011 Cognition paper.</p>`
+  },
+  {
+    title:"Casasanto & Boroditsky (2008) — space builds time",
+    cite:"Casasanto, D., & Boroditsky, L. (2008). Time in the mind: Using space to think about time. Cognition, 106(2), 579–593.",
+    rating:3, cls:"v-mixed", label:"Mixed (some replication wobble)",
+    body:`<p><b>What it found:</b> Spatial information distorts duration judgments more than duration distorts spatial judgments — evidence that time is mentally built on space (supporting metaphor theory). <b>Caveat:</b> a 2021 registered replication reported a more nuanced/weaker picture, so I rate it Mixed rather than Strong.</p>`
+  },
+  {
+    title:"Lakoff & Johnson (1980) — the framework",
+    cite:"Lakoff, G., & Johnson, M. (1980). Metaphors We Live By. University of Chicago Press.",
+    rating:4, cls:"v-theory", label:"Theory (foundational)",
+    body:`<p>Not an experiment — the <em>theory</em> that abstract concepts (time) are systematically understood via concrete ones (space), e.g. “the week <em>ahead</em>.” Hugely influential and broadly productive, but as a framework it’s evaluated by the research it generates, not by a single test. Rated as foundational theory.</p>`
+  }
+];
+
+const REF_LINKS = {
+  0:"https://www.demenzemedicinagenerale.net/pdf/LanguageShapeToughtBoroditsky.pdf",
+  1:"https://pubmed.ncbi.nlm.nih.gov/17070793/",
+  2:"https://www.sciencedirect.com/science/article/abs/pii/S0010027706002046",
+  3:"http://lera.ucsd.edu/papers/hebrew-time.pdf",
+  4:"https://philpapers.org/rec/BORDEA-2",
+  5:"https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1551-6709.2011.01193.x",
+  6:"http://casasanto.com/papers/Casasanto&Boroditsky_2008.pdf",
+  7:"https://press.uchicago.edu/ucp/books/book/chicago/M/bo3637992.html"
+};
+
+/* ============================================================
+   AXIS EXPLORER
+   ============================================================ */
+let mode="west", period="this";
+const svg=document.getElementById("axisSvg");
+const NS="http://www.w3.org/2000/svg";
+
+function el(name,attrs,text){
+  const e=document.createElementNS(NS,name);
+  for(const k in attrs) e.setAttribute(k,attrs[k]);
+  if(text!=null) e.textContent=text;
+  return e;
+}
+
+function drawAxis(){
+  svg.innerHTML="";
+  const cx=250, cy=190;
+  const accent = mode==="west" ? "#5cc8ff" : "#ff9e64";
+  const points = ["last","this","next"];
+
+  // main line
+  if(mode==="west"){
+    svg.appendChild(el("line",{x1:60,y1:cy,x2:440,y2:cy,stroke:"#2a3346","stroke-width":3,class:"fade-line"}));
+    // arrow heads
+    svg.appendChild(el("path",{d:"M440,190 l-14,-7 v14 z",fill:"#2a3346"}));
+    svg.appendChild(el("text",{x:60,y:cy-22,fill:"#788196","font-size":13,"text-anchor":"middle"},"PAST"));
+    svg.appendChild(el("text",{x:440,y:cy-22,fill:"#788196","font-size":13,"text-anchor":"middle"},"FUTURE"));
+  } else {
+    svg.appendChild(el("line",{x1:cx,y1:50,x2:cx,y2:330,stroke:"#2a3346","stroke-width":3,class:"fade-line"}));
+    svg.appendChild(el("path",{d:"M250,330 l-7,-14 h14 z",fill:"#2a3346"}));
+    svg.appendChild(el("text",{x:cx,y:38,fill:"#788196","font-size":13,"text-anchor":"middle"},"上 EARLIER (UP)"));
+    svg.appendChild(el("text",{x:cx,y:352,fill:"#788196","font-size":13,"text-anchor":"middle"},"下 LATER (DOWN)"));
+  }
+
+  points.forEach(p=>{
+    const d=PERIODS[p][mode];
+    let x,y;
+    if(mode==="west"){ x=cx + d.pos*150; y=cy; }
+    else { x=cx; y=cy + d.pos*110; }
+    const active = (p===period);
+    const r = active?17:11;
+    const g=el("g",{class:"fade-line"});
+    g.appendChild(el("circle",{cx:x,cy:y,r:r,fill:active?accent:"#1d2536",stroke:accent,"stroke-width":2,class:active?"pulse":""}));
+    // label beside (vertical) or below (horizontal) each marker
+    const t=el("text",{
+      x: mode==="west"? x : x+30,
+      y: mode==="west"? y+40 : y+5,
+      fill: active? "#eef2f8":"#788196",
+      "font-size": active?16:13,
+      "font-weight": active?700:500,
+      "text-anchor": mode==="west"?"middle":"start",
+      class: d.zh?"zh":""
+    }, d.word);
+    svg.appendChild(g);
+    svg.appendChild(t);
+  });
+}
+
+function drawGloss(){
+  const d=PERIODS[period][mode];
+  const g=document.getElementById("gloss");
+  g.innerHTML =
+    `<div class="big">${d.zh?`<span class="zh">${d.word}</span>`:d.word}</div>`+
+    (d.pin?`<div class="pin">${d.pin}</div>`:``)+
+    `<div class="lit">${d.lit}</div>`;
+}
+
+function render(){ drawAxis(); drawGloss(); }
+
+document.getElementById("modeSeg").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  mode=b.dataset.mode;
+  [...e.currentTarget.children].forEach(c=>c.classList.toggle("active",c===b));
+  render();
+});
+document.getElementById("periodBtns").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  period=b.dataset.period;
+  [...e.currentTarget.children].forEach(c=>c.classList.toggle("active",c===b));
+  render();
+});
+
+/* ============================================================
+   VOCAB CARDS (flip)
+   ============================================================ */
+const vg=document.getElementById("vocabGrid");
+VOCAB.forEach(v=>{
+  const c=document.createElement("div");
+  c.className="vcard "+v.axis;
+  const face=()=>`
+    <div class="axisbadge">${v.axis==="vert"?"vertical 上下":"horizontal 前后"}</div>
+    <div class="char zh">${v.char}</div>
+    <div class="pin">${v.pin}</div>
+    <div class="mean">${v.mean}</div>
+    <div class="lit">${v.lit}</div>`;
+  c.innerHTML=face();
+  vg.appendChild(c);
+});
+
+/* ============================================================
+   STUDY / VALIDITY LIST
+   ============================================================ */
+function dotsHTML(n,cls){
+  let s='<span class="dots">';
+  for(let i=0;i<5;i++) s+=`<i class="${i<n?'on':''}"></i>`;
+  return s+'</span>';
+}
+const sl=document.getElementById("studyList");
+STUDIES.forEach(s=>{
+  const d=document.createElement("details");
+  d.className="study "+s.cls;
+  d.innerHTML=`
+    <summary>
+      <div>
+        <div class="stitle">${s.title}</div>
+        <div class="scite">${s.cite}</div>
+        <div class="vmeter">
+          ${dotsHTML(s.rating,s.cls)}
+          <span class="vbadge ${s.cls}">${s.label}</span>
+        </div>
+      </div>
+      <span class="chev">›</span>
+    </summary>
+    <div class="sbody">${s.body}</div>`;
+  sl.appendChild(d);
+});
+
+/* ============================================================
+   REFERENCES
+   ============================================================ */
+const rl=document.getElementById("refList");
+STUDIES.forEach((s,i)=>{
+  const link=REF_LINKS[i];
+  const r=document.createElement("div");
+  r.className="ref";
+  r.innerHTML=`
+    <div class="num">${i+1}</div>
+    <div class="meta">
+      <div class="cite">${s.cite} ${link?`· <a href="${link}" target="_blank" rel="noopener">view</a>`:''}</div>
+      <div class="badges"><span class="vbadge ${s.cls}">${s.label}</span></div>
+      <div class="note">${s.body.replace(/<[^>]+>/g,'').slice(0,180)}…</div>
+    </div>`;
+  rl.appendChild(r);
+});
+
+render();
+</script>
+</body>
+</html>
