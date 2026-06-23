@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Which Way Is Time? — Vertical vs Horizontal Time, Honestly Sourced</title>
+  <meta name="description" content="An interactive, source-rated explainer: why Mandarin Chinese can talk about time vertically (up = earlier, down = later) while the Western/Irish mind runs it left-to-right — and what the evidence really says." />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+</head>
+<body>
+  <!-- Progress rail -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ============================ NAV ============================ -->
+  <header class="topbar">
+    <a class="brand" href="#top">時 · Which Way Is Time?</a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#axes">The Two Axes</a>
+      <a href="#chars">Characters</a>
+      <a href="#experiment">The Experiment</a>
+      <a href="#relativity">Does Language Shape Thought?</a>
+      <a href="#world">Beyond the Binary</a>
+      <a href="#ireland">Ireland</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ============================ HERO ============================ -->
+    <section class="hero" id="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="ghost ghost-x">← past · future →</span>
+        <span class="ghost ghost-y">上<br>earlier<br>↓<br>later<br>下</span>
+      </div>
+      <div class="hero-inner">
+        <p class="eyebrow">An interactive, source-rated explainer</p>
+        <h1>Which way does <em>time</em> go?</h1>
+        <p class="lede">
+          In English — and in Ireland — we lay time out like a line on a page:
+          the past to the <strong>left</strong>, the future to the <strong>right</strong>.
+          Mandarin Chinese can also stack it <strong>vertically</strong>:
+          <span class="zh">上</span> (<em>up</em>) for earlier, <span class="zh">下</span> (<em>down</em>) for later.
+          This page lets you <em>see</em> the difference, trace its roots, and — crucially —
+          shows you exactly how strong the evidence is for every claim.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#axes">Explore the two axes ↓</a>
+          <a class="btn btn-ghost" href="#methodology">How we rate claims</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== HONESTY BANNER ===================== -->
+    <section class="honesty" id="methodology" aria-labelledby="methodology-h">
+      <div class="wrap">
+        <h2 id="methodology-h">Read this first: what’s solid, what’s contested</h2>
+        <p>
+          This topic is famous — and frequently overstated. The popular line
+          “Chinese think vertically, Westerners think horizontally” is <em>part true and part myth</em>.
+          So nothing here is asserted without a source, and every claim carries a confidence badge.
+          Where the science is genuinely unsettled, we say so. Where there’s a gap, we flag it rather than fill it with invention.
+        </p>
+        <div class="legend">
+          <div class="legend-group">
+            <h3>Claim confidence</h3>
+            <ul class="legend-list" id="legend-confidence"></ul>
+          </div>
+          <div class="legend-group">
+            <h3>Source validity</h3>
+            <ul class="legend-list" id="legend-rating"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ THE TWO AXES ============================ -->
+    <section class="section" id="axes" aria-labelledby="axes-h">
+      <div class="wrap">
+        <h2 id="axes-h">1 · The two axes</h2>
+        <p class="section-intro">
+          Pick a “mind” and watch where time-words land. Drag the <strong>NOW</strong> dot,
+          or scrub the slider, to move through time. Notice that the Mandarin view keeps the
+          horizontal words <em>too</em> — the vertical axis is what’s <em>distinctive</em>, not a replacement.
+        </p>
+
+        <div class="axis-controls" role="tablist" aria-label="Choose a mental model">
+          <button class="modebtn is-active" data-mode="english" role="tab" aria-selected="true">
+            🇮🇪🇬🇧 Western mind <small>(horizontal)</small>
+          </button>
+          <button class="modebtn" data-mode="mandarin" role="tab" aria-selected="false">
+            🇨🇳 Mandarin mind <small>(adds vertical)</small>
+          </button>
+          <button class="modebtn" data-mode="both" role="tab" aria-selected="false">
+            ⊹ Show both
+          </button>
+        </div>
+
+        <div class="axis-stage-wrap">
+          <div id="axis-stage" class="axis-stage" aria-label="Interactive time-axis diagram"></div>
+          <div class="axis-scrub">
+            <label for="nowSlider">Move “now”:</label>
+            <span class="scrub-end">past</span>
+            <input type="range" id="nowSlider" min="-100" max="100" value="0" aria-label="Move the present moment through time" />
+            <span class="scrub-end">future</span>
+          </div>
+        </div>
+
+        <div class="claimcard-row" id="axes-claims"></div>
+      </div>
+    </section>
+
+    <!-- ============================ CHARACTERS ============================ -->
+    <section class="section alt" id="chars" aria-labelledby="chars-h">
+      <div class="wrap">
+        <h2 id="chars-h">2 · The characters & their roots</h2>
+        <p class="section-intro">
+          Click a character to see how a <em>spatial</em> word does double duty as a <em>time</em> word.
+          Then read the historical root on the right — handled carefully, because the “writing made them think this way” story is a hypothesis, not a fact.
+        </p>
+        <div class="chars-layout">
+          <div>
+            <div class="char-grid" id="char-grid"></div>
+            <div class="char-detail" id="char-detail" aria-live="polite">
+              <p class="muted">Select a character above to explore its time-meanings.</p>
+            </div>
+          </div>
+          <aside class="roots-panel" id="roots-panel"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ EXPERIMENT ============================ -->
+    <section class="section" id="experiment" aria-labelledby="exp-h">
+      <div class="wrap">
+        <h2 id="exp-h">3 · Run the (in)famous experiment</h2>
+        <p class="section-intro">
+          Boroditsky (2001) flashed people a <strong>vertical</strong> or <strong>horizontal</strong> picture (a “prime”),
+          then asked them to judge a time statement true/false as fast as they could. The claim: speakers are quicker
+          when the prime matches how their language lays out time. Try a short, illustrative version below.
+        </p>
+        <div class="exp-disclaimer">
+          ⚠️ This is a <strong>demonstration of the method</strong>, not a real study. It runs entirely in your browser,
+          records nothing, and proves nothing about you — it’s here so you can <em>feel</em> the design, then read what actually happened when researchers ran it.
+        </div>
+
+        <div class="exp-layout">
+          <div class="exp-machine" id="exp-machine">
+            <div class="exp-screen" id="exp-screen">
+              <button class="btn btn-primary" id="exp-start">Start the demo</button>
+            </div>
+            <div class="exp-results" id="exp-results" hidden></div>
+          </div>
+          <div class="exp-verdict" id="exp-verdict"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ RELATIVITY ============================ -->
+    <section class="section alt" id="relativity" aria-labelledby="rel-h">
+      <div class="wrap">
+        <h2 id="rel-h">4 · “Language creates thought”? Slide to see the spectrum</h2>
+        <p class="section-intro">
+          The deep question behind all this is <em>linguistic relativity</em>. It is not all-or-nothing.
+          Drag the slider from the discredited extreme to the modern mainstream.
+        </p>
+        <div class="spectrum">
+          <div class="spectrum-track">
+            <div class="spectrum-fill" id="spectrum-fill"></div>
+            <div class="spectrum-ticks" id="spectrum-ticks"></div>
+            <input type="range" id="relSlider" min="0" max="100" value="60" aria-label="Linguistic relativity spectrum from strong determinism to no effect" />
+          </div>
+          <div class="spectrum-ends">
+            <span>Language <strong>determines</strong> thought</span>
+            <span>Language has <strong>no effect</strong></span>
+          </div>
+        </div>
+        <div class="spectrum-card" id="spectrum-card" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============================ WORLD TOUR ============================ -->
+    <section class="section" id="world" aria-labelledby="world-h">
+      <div class="wrap">
+        <h2 id="world-h">5 · Beyond the binary</h2>
+        <p class="section-intro">
+          “Vertical vs horizontal” is just two points in a much wider space. Time can run left, right, up, down,
+          forwards, backwards — even by compass bearing. Each card is sourced and rated.
+        </p>
+        <div class="world-grid" id="world-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============================ IRELAND ============================ -->
+    <section class="section alt" id="ireland" aria-labelledby="ire-h">
+      <div class="wrap">
+        <h2 id="ire-h">6 · So where does Ireland sit?</h2>
+        <p class="section-intro">
+          You asked specifically about Ireland. Here is the honest answer — including what we <em>couldn’t</em> find.
+        </p>
+        <div class="ireland-grid" id="ireland-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============================ SOURCES ============================ -->
+    <section class="section" id="sources" aria-labelledby="src-h">
+      <div class="wrap">
+        <h2 id="src-h">7 · Sources & validity ledger</h2>
+        <p class="section-intro">
+          Every source on this page, with a plain-English validity rating and the reason for it. Filter by rating.
+          A 🔎 means the link goes to a web search rather than a single page we verified at build time.
+        </p>
+        <div class="src-filters" id="src-filters"></div>
+        <ol class="src-list" id="src-list"></ol>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="sitefooter">
+    <div class="wrap">
+      <p>
+        Built as an honest, interactive explainer. Claims are bound to rated sources in
+        <code>js/data.js</code>; if it isn’t sourced, it isn’t stated.
+      </p>
+      <p class="muted small">
+        Not affiliated with any of the cited researchers or publishers. Ratings are this project’s own
+        editorial judgement of evidence strength, offered to help you read critically — not the official
+        verdict of any field.
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
